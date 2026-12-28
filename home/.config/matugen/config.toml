@@ -1,0 +1,7 @@
+# Wallpaper -> palette. Run through `theme-switch wallpaper <image>`, never by hand.
+[config]
+reload_apps = false
+
+[templates.palette]
+input_path = '~/.config/matugen/templates/wallpaper.palette'
+output_path = '~/.config/theme/palettes/wallpaper.palette'

@@ -1,0 +1,212 @@
+#!/usr/bin/python3 -I
+"""theme-switch — render every themed config from one palette.
+
+  theme-switch list            list palettes
+  theme-switch current         print active palette
+  theme-switch <name>          apply a palette
+  theme-switch wallpaper <img> colours from an image (matugen)
+  theme-switch --menu          pick a palette with wofi
+  theme-switch --reapply       re-render the active palette
+
+Template syntax:  {{key}} -> rrggbb    {{#key}} -> #rrggbb    {{key:rgb}} -> r, g, b    {{key:sgr}} -> r;g;b
+Palettes live in palettes/*.palette, templates in templates/, targets in targets.json.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.realpath(__file__))
+HOME = os.path.expanduser("~")
+PAL_DIR = os.path.join(HOME, ".config", "theme", "palettes")  # generated palettes live in $HOME, not the repo
+TPL_DIR = os.path.join(ROOT, "templates")
+CUR_FILE = os.path.join(HOME, ".config", "theme", "current", "name")  # state lives in $HOME, not the repo
+
+def reload_waybar():
+    """Restart Waybar through its supervisor (SIGUSR2 reloads can crash it)."""
+    subprocess.run(["pkill", "-x", "waybar"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.Popen([os.path.join(HOME, ".config", "hypr", "scripts", "waybar-run.sh")],
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+RELOAD = {
+    "waybar": reload_waybar,
+    "ghostty": ["pkill", "-USR2", "-x", "ghostty"],
+    "swaync": ["swaync-client", "-rs"],
+    "cava": ["pkill", "-USR2", "-x", "cava"],
+}
+
+TOKEN = re.compile(r"\{\{(#?)([a-z0-9_]+)(?::(rgb|sgr))?\}\}")
+
+
+def palettes():
+    return sorted(f[:-8] for f in os.listdir(PAL_DIR) if f.endswith(".palette"))
+
+
+def load_palette(name):
+    path = os.path.join(PAL_DIR, name + ".palette")
+    if not os.path.isfile(path):
+        sys.exit(f"theme-switch: no palette '{name}' (have: {', '.join(palettes())})")
+    pal = {}
+    for line in open(path, encoding="utf-8"):
+        line = line.split("#", 1)[0].strip() if line.lstrip().startswith("#") else line.strip()
+        if not line or "=" not in line:
+            continue
+        k, v = (s.strip() for s in line.split("=", 1))
+        v = v.lstrip("#").lower()
+        if not re.fullmatch(r"[0-9a-f]{6}", v):
+            sys.exit(f"theme-switch: bad colour for '{k}' in {name}: {v!r}")
+        pal[k] = v
+    return pal
+
+
+def render(text, pal, label):
+    def sub(m):
+        hash_, key, mod = m.groups()
+        if key not in pal:
+            sys.exit(f"theme-switch: unknown key '{key}' in {label}")
+        v = pal[key]
+        if mod == "rgb":
+            return ", ".join(str(int(v[i:i + 2], 16)) for i in (0, 2, 4))
+        if mod == "sgr":
+            return ";".join(str(int(v[i:i + 2], 16)) for i in (0, 2, 4))
+        return ("#" if hash_ else "") + v
+    return TOKEN.sub(sub, text)
+
+
+def write_atomic(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path))
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(data)
+    if os.path.exists(path):
+        os.chmod(tmp, os.stat(path).st_mode & 0o777)
+    else:
+        os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+
+
+def merge_json(dest, rendered):
+    """Set the top-level keys of `rendered` inside an existing plain-JSON settings file."""
+    if not os.path.isfile(dest):
+        return
+    try:
+        data = json.load(open(dest, encoding="utf-8"))
+    except ValueError:
+        print(f"  skip {dest} (not plain JSON — has comments?)")
+        return
+    data.update(json.loads(rendered))
+    write_atomic(dest, json.dumps(data, indent=4, ensure_ascii=False) + "\n")
+
+
+def expand_dest(dest):
+    """Expand ~ and a single '*' path component (e.g. Firefox profile dirs) into real paths."""
+    dest = os.path.expanduser(dest)
+    if "*" not in dest:
+        return [dest]
+    import glob
+    parts = dest.split(os.sep)
+    i = next(n for n, c in enumerate(parts) if "*" in c)
+    base = os.sep.join(parts[:i]) or os.sep
+    rest = os.sep.join(parts[i + 1:])
+    return [os.path.join(m, rest) for m in sorted(glob.glob(os.path.join(base, parts[i]))) if os.path.isdir(m)]
+
+
+def current():
+    try:
+        return open(CUR_FILE).read().strip()
+    except OSError:
+        return ""
+
+
+def apply(name):
+    pal = load_palette(name)
+    targets = json.load(open(os.path.join(ROOT, "targets.json")))
+    reloads = []
+    for t in targets:
+        tpl = os.path.join(TPL_DIR, t["template"])
+        if not os.path.isfile(tpl):
+            print(f"  skip {t['template']} (missing template)")
+            continue
+        req = t.get("requires")
+        if req and not os.path.exists(os.path.expanduser(req)):
+            continue  # app not installed on this machine
+        rendered = render(open(tpl, encoding="utf-8").read(), pal, t["template"])
+        for dest in expand_dest(t["dest"]):
+            if t.get("merge_json"):
+                merge_json(dest, rendered)
+            else:
+                write_atomic(dest, rendered)
+        r = t.get("reload")
+        if r and r not in reloads:
+            reloads.append(r)
+    write_atomic(CUR_FILE, name + "\n")
+    quiet = bool(os.environ.get("THEME_NO_RELOAD"))
+    if quiet:
+        reloads = []
+    for r in reloads:
+        if callable(RELOAD[r]):
+            RELOAD[r]()
+        else:
+            subprocess.run(RELOAD[r], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print(f"theme: {name} ({len(targets)} files, reloaded: {', '.join(reloads) or 'none'})")
+    if quiet:
+        return
+    try:
+        subprocess.run(["notify-send", "-a", "theme", "Theme applied", name],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
+def menu():
+    cur = current()
+    items = "\n".join(("● " if p == cur else "  ") + p for p in palettes())
+    r = subprocess.run(["wofi", "--dmenu", "--prompt", "theme"],
+                       input=items, capture_output=True, text=True)
+    choice = r.stdout.strip().lstrip("● ").strip()
+    if choice:
+        apply(choice)
+
+
+def from_wallpaper(img):
+    """Generate palettes/wallpaper.palette from an image with matugen, then apply it."""
+    img = os.path.realpath(os.path.expanduser(img))
+    if not os.path.isfile(img):
+        sys.exit(f"theme-switch: no such image: {img}")
+    cfg = os.path.join(HOME, ".config", "matugen", "config.toml")
+    r = subprocess.run(["matugen", "image", img, "--mode", os.environ.get("THEME_MODE", "dark"),
+                        "--type", os.environ.get("THEME_SCHEME", "scheme-tonal-spot"),
+                        "--prefer", os.environ.get("THEME_PREFER", "saturation"),
+                        "--config", cfg, "--quiet"], capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit("theme-switch: matugen failed: " + r.stderr.strip())
+    apply("wallpaper")
+
+
+def main(argv):
+    if not argv:
+        print(__doc__)
+        return
+    a = argv[0]
+    if a == "list":
+        cur = current()
+        for p in palettes():
+            print(("* " if p == cur else "  ") + p)
+    elif a == "current":
+        print(current())
+    elif a == "wallpaper" and len(argv) > 1:
+        from_wallpaper(argv[1])
+    elif a == "--menu":
+        menu()
+    elif a == "--reapply":
+        apply(current() or palettes()[0])
+    elif a in ("-h", "--help"):
+        print(__doc__)
+    else:
+        apply(a)
+
+
+main(sys.argv[1:])

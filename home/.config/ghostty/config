@@ -1,0 +1,43 @@
+# Font
+font-family = JetBrains Mono NL
+font-size = 12
+
+# Appearance
+# Colours: generated from the wallpaper by theme-switch (matugen).
+config-file = auto/theme.ghostty
+background-opacity = 0.94
+background-opacity-cells = false
+
+window-padding-x = 10
+window-padding-y = 8
+window-padding-balance = true
+
+# Shell integration
+shell-integration = detect
+shell-integration-features = cursor,sudo,title,ssh-env,no-ssh-terminfo,path
+
+# Native Ghostty windows and tabs. Tmux remains responsible for sessions,
+# windows, and panes inside each terminal tab.
+window-decoration = auto
+window-theme = ghostty
+gtk-titlebar = true
+gtk-titlebar-style = tabs
+gtk-tabs-location = bottom
+gtk-wide-tabs = false
+gtk-toolbar-style = flat
+window-show-tab-bar = auto
+window-new-tab-position = current
+window-inherit-working-directory = true
+tab-inherit-working-directory = true
+
+# Clipboard and close protection
+clipboard-read = ask
+clipboard-write = allow
+clipboard-paste-protection = true
+confirm-close-surface = true
+
+window-subtitle = working-directory
+keybind = ctrl+shift+space=toggle_tab_overview
+minimum-contrast = 1.1
+adjust-cell-height = 5%
+copy-on-select = false

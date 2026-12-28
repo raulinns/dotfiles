@@ -1,0 +1,87 @@
+{
+    "$schema": "/etc/xdg/swaync/configSchema.json",
+    "positionX": "right",
+    "positionY": "top",
+    "layer": "overlay",
+    "control-center-layer": "top",
+    "control-center-margin-top": 48,
+    "control-center-margin-right": 8,
+    "control-center-margin-bottom": 8,
+    "control-center-width": 420,
+    "notification-window-width": 380,
+    "timeout": 6,
+    "timeout-low": 3,
+    "timeout-critical": 0,
+    "fit-to-screen": true,
+    "hide-on-clear": true,
+    "hide-on-action": true,
+    "widgets": [
+        "title",
+        "buttons-grid",
+        "volume",
+        "backlight",
+        "mpris",
+        "dnd",
+        "notifications"
+    ],
+    "widget-config": {
+        "title": {
+            "text": "Notifications",
+            "clear-all-button": true,
+            "button-text": "Clear"
+        },
+        "dnd": {
+            "text": "Do Not Disturb"
+        },
+        "volume": {
+            "label": "󰕾"
+        },
+        "backlight": {
+            "label": "󰃟",
+            "device": "intel_backlight",
+            "subsystem": "backlight"
+        },
+        "mpris": {
+            "image-size": 56,
+            "image-radius": 10,
+            "autohide": true
+        },
+        "buttons-grid": {
+            "buttons-per-row": 6,
+            "actions": [
+                {
+                    "label": "󰤨",
+                    "type": "toggle",
+                    "command": "bash -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && nmcli radio wifi on || nmcli radio wifi off'",
+                    "update-command": "bash -c '[[ $(nmcli radio wifi) == enabled ]] && echo true || echo false'"
+                },
+                {
+                    "label": "󰂯",
+                    "type": "toggle",
+                    "command": "bash -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && bluetoothctl power on || bluetoothctl power off'",
+                    "update-command": "bash -c 'bluetoothctl show | grep -q \"Powered: yes\" && echo true || echo false'"
+                },
+                {
+                    "label": "󰖔",
+                    "type": "toggle",
+                    "command": "bash -c '$HOME/.config/hypr/scripts/nightlight.sh toggle'",
+                    "update-command": "bash -c '[[ $(cat ${XDG_RUNTIME_DIR:-/tmp}/nightlight.state 2>/dev/null) == on ]] && echo true || echo false'"
+                },
+                {
+                    "label": "󰅶",
+                    "type": "toggle",
+                    "command": "bash -c '$HOME/.config/hypr/scripts/caffeine.sh toggle'",
+                    "update-command": "bash -c 'pgrep -x hypridle >/dev/null && echo false || echo true'"
+                },
+                {
+                    "label": "󰌾",
+                    "command": "bash -c 'swaync-client -cp -sw; sleep 0.3; hyprlock'"
+                },
+                {
+                    "label": "󰐥",
+                    "command": "bash -c 'swaync-client -cp -sw; $HOME/.config/hypr/scripts/powermenu.sh'"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Extract each archive into a NEW folder next to it, named after the archive (never into the current folder).
+# Used by Thunar: double-click a .zip / .tar.gz / .7z ... and it becomes a folder.
+notify() { notify-send -a extract -i package-x-generic "$1" "$2"; }
+
+for f in "$@"; do
+    [ -f "$f" ] || continue
+    dir=$(dirname "$f"); base=$(basename "$f")
+    name="${base%.*}"
+    case "$name" in *.tar) name="${name%.tar}" ;; esac
+    target="$dir/$name"; n=1
+    while [ -e "$target" ]; do target="$dir/$name ($n)"; n=$((n + 1)); done
+
+    mkdir -p "$target" || { notify "Extract failed" "Cannot create $target"; continue; }
+    # bsdtar refuses absolute paths and ".." by default; it reads zip, tar.*, 7z and more.
+    if err=$(bsdtar -xf "$f" -C "$target" 2>&1); then
+        # If the archive holds a single top-level folder, use it directly instead of name/name/.
+        if [ "$(find "$target" -mindepth 1 -maxdepth 1 | wc -l)" = 1 ] && [ -d "$(find "$target" -mindepth 1 -maxdepth 1)" ]; then
+            inner=$(find "$target" -mindepth 1 -maxdepth 1)
+            tmp="$target.tmp.$$"
+            mv "$inner" "$tmp" && rmdir "$target" && mv "$tmp" "$target"
+        fi
+        notify "Extracted" "$base → $(basename "$target")"
+    else
+        rmdir "$target" 2>/dev/null
+        notify "Extract failed: $base" "${err%%$'\n'*}"
+    fi
+done

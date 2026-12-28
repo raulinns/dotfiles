@@ -1,0 +1,164 @@
+{
+    // Modular pill bar: workspaces, focus, media | clock, prayer | status group.
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "spacing": 8,
+    "margin-top": 6,
+    "margin-left": 8,
+    "margin-right": 8,
+
+    "modules-left": ["hyprland/workspaces", "hyprland/window", "mpris"],
+    "modules-center": ["clock", "custom/prayer"],
+    "modules-right": [
+        "tray",
+        "group/status",
+        "custom/notification",
+        "custom/power"
+    ],
+
+    "group/status": {
+        "orientation": "inherit",
+        "modules": [
+            "network",
+            "bluetooth",
+            "custom/vol",
+            "image#cpu",
+            "image#ram",
+            "image#temp",
+            "image#disk",
+            "custom/bat",
+            "custom/nightlight",
+            "custom/caffeine"
+        ]
+    },
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate",
+        "all-outputs": false,
+        "persistent-workspaces": { "*": 8 }
+    },
+
+    "mpris": {
+        "format": "{player_icon}  {artist}",
+        "format-paused": "{status_icon}  {artist}",
+        "player-icons": { "default": "󰎆", "spotify": "󰓇", "firefox": "󰈹", "zen": "󰈹" },
+        "status-icons": { "paused": "󰏤" },
+        "max-length": 24,
+        "ellipsis": "…",
+        "tooltip-format": "{player}: {title}\n{artist} — {album}",
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl next",
+        "on-scroll-up": "playerctl previous",
+        "on-scroll-down": "playerctl next"
+    },
+
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 44,
+        "separate-outputs": true,
+        "rewrite": { "": "Desktop" }
+    },
+
+    "clock": {
+        "format": "󰃭  {:%a, %d %b %H:%M}",
+        "interval": 30,
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "custom/prayer": {
+        "exec": "~/.config/hypr/scripts/prayer.sh",
+        "return-type": "json",
+        "interval": 60
+    },
+
+    // Circular modules: the ring fills with the percentage, hover for details.
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
+        "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+        "interval": 2,
+        "tooltip-format-wifi": "{essid}\nSignal  {signalStrength}%  ({signaldBm} dBm)\nFrequency  {frequency} GHz\nIP  {ipaddr}\nGateway  {gwaddr}\n󰇚 {bandwidthDownBytes}   󰕒 {bandwidthUpBytes}",
+        "tooltip-format-ethernet": "{ifname}\nIP  {ipaddr}\n󰇚 {bandwidthDownBytes}   󰕒 {bandwidthUpBytes}",
+        "tooltip-format-disconnected": "Not connected",
+        "on-click": "~/.config/hypr/scripts/netmenu.sh",
+        "on-click-right": "~/.config/hypr/scripts/wifi-toggle.sh"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱",
+        "tooltip-format": "Bluetooth ready\n{controller_alias}  {controller_address}",
+        "tooltip-format-connected": "{controller_alias}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}  {device_battery_percentage}%",
+        "tooltip-format-off": "Bluetooth off",
+        "on-click": "~/.config/hypr/scripts/btmenu.sh",
+        "on-click-right": "~/.config/hypr/scripts/bt-toggle.sh"
+    },
+
+    // Volume may go above 100% (up to 150%); the ring stops at 100% and turns orange when boosted.
+    "custom/vol": {
+        "exec": "~/.config/waybar/scripts/ring.py vol",
+        "return-type": "json",
+        "format": "{}",
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.config/hypr/scripts/volmenu.sh",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; pkill -RTMIN+8 -x waybar",
+        "on-scroll-up": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+; pkill -RTMIN+8 -x waybar",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; pkill -RTMIN+8 -x waybar"
+    },
+
+    "custom/cpu":  { "exec": "~/.config/waybar/scripts/ring.py cpu",  "return-type": "json", "format": "{}", "interval": 3 },
+    "custom/ram":  { "exec": "~/.config/waybar/scripts/ring.py ram",  "return-type": "json", "format": "{}", "interval": 5 },
+    "custom/temp": { "exec": "~/.config/waybar/scripts/ring.py temp", "return-type": "json", "format": "{}", "interval": 5 },
+    "custom/disk": { "exec": "~/.config/waybar/scripts/ring.py disk", "return-type": "json", "format": "{}", "interval": 60 },
+    // Rings drawn as SVG: arc = percentage, icon inside, colour changes at warning / critical.
+    "image#cpu":  { "exec": "~/.config/waybar/scripts/ring.py cpu image",  "interval": 5,  "size": 28 },
+    "image#ram":  { "exec": "~/.config/waybar/scripts/ring.py ram image",  "interval": 15,  "size": 28 },
+    "image#temp": { "exec": "~/.config/waybar/scripts/ring.py temp image", "interval": 10,  "size": 28 },
+    "image#disk": { "exec": "~/.config/waybar/scripts/ring.py disk image", "interval": 60, "size": 28 },
+
+    "custom/bat":  { "exec": "~/.config/waybar/scripts/ring.py bat",  "return-type": "json", "format": "{}", "interval": 10 },
+
+    "custom/nightlight": {
+        "exec": "~/.config/hypr/scripts/nightlight.sh status",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "~/.config/hypr/scripts/nightlight.sh toggle"
+    },
+
+    "custom/caffeine": {
+        "exec": "~/.config/hypr/scripts/caffeine.sh status",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "~/.config/hypr/scripts/caffeine.sh toggle"
+    },
+
+    "tray": { "icon-size": 16, "spacing": 8 },
+
+    "custom/notification": {
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󱅫",
+            "none": "󰂜",
+            "dnd-notification": "󰂠",
+            "dnd-none": "󰪓"
+        },
+        "return-type": "json",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip": false,
+        "on-click": "~/.config/hypr/scripts/powermenu.sh"
+    }
+}

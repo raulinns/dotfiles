@@ -1,0 +1,73 @@
+[
+ {
+  "template": "hypr-theme.lua.tpl",
+  "dest": "~/.config/hypr/theme.lua"
+ },
+ {
+  "template": "palette.sh.tpl",
+  "dest": "~/.config/theme/current/palette.sh"
+ },
+ {
+  "template": "shell.zsh.tpl",
+  "dest": "~/.config/theme/current/shell.zsh"
+ },
+ {
+  "template": "ghostty.theme.tpl",
+  "dest": "~/.config/ghostty/auto/theme.ghostty",
+  "reload": "ghostty",
+  "requires": "~/.config/ghostty"
+ },
+ {
+  "template": "wofi.css.tpl",
+  "dest": "~/.config/wofi/style.css",
+  "requires": "~/.config/wofi"
+ },
+ {
+  "template": "waybar.css.tpl",
+  "dest": "~/.config/waybar/style.css",
+  "reload": "waybar",
+  "requires": "~/.config/waybar"
+ },
+ {
+  "template": "swaync.css.tpl",
+  "dest": "~/.config/swaync/style.css",
+  "reload": "swaync",
+  "requires": "~/.config/swaync"
+ },
+ {
+  "template": "hyprlock.conf.tpl",
+  "dest": "~/.config/hypr/hyprlock.conf"
+ },
+ {
+  "template": "gtk.css.tpl",
+  "dest": "~/.config/gtk-3.0/gtk.css"
+ },
+ {
+  "template": "gtk.css.tpl",
+  "dest": "~/.config/gtk-4.0/gtk.css"
+ },
+ {
+  "template": "thunar.css.tpl",
+  "dest": "~/.config/gtk-3.0/thunar.css"
+ },
+ {
+  "template": "thunar.css.tpl",
+  "dest": "~/.config/gtk-4.0/thunar.css"
+ },
+ {
+  "template": "qt.colors.tpl",
+  "dest": "~/.config/qtengine/theme.colors",
+  "requires": "~/.config/qtengine"
+ },
+ {
+  "template": "btop.theme.tpl",
+  "dest": "~/.config/btop/themes/current.theme",
+  "requires": "~/.config/btop"
+ },
+ {
+  "template": "cava.conf.tpl",
+  "dest": "~/.config/cava/config",
+  "reload": "cava",
+  "requires": "~/.config/cava"
+ }
+]

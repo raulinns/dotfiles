@@ -1,0 +1,13 @@
+show=drun
+prompt=Search
+width=520
+height=420
+columns=1
+allow_images=true
+image_size=28
+hide_scroll=true
+insensitive=true
+no_actions=true
+term=ghostty
+layer=overlay
+location=center

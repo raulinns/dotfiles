@@ -1,0 +1,21 @@
+@define-color accent_color {{#accent}};
+@define-color accent_fg_color {{#bg}};
+@define-color accent_bg_color {{#accent}};
+@define-color window_bg_color {{#bg}};
+@define-color window_fg_color {{#fg}};
+@define-color headerbar_bg_color {{#bg_dark}};
+@define-color headerbar_fg_color {{#fg}};
+@define-color popover_bg_color {{#bg_dark}};
+@define-color popover_fg_color {{#fg}};
+@define-color view_bg_color {{#surface}};
+@define-color view_fg_color {{#fg}};
+@define-color card_bg_color {{#surface}};
+@define-color card_fg_color {{#fg}};
+@define-color sidebar_bg_color @window_bg_color;
+@define-color sidebar_fg_color @window_fg_color;
+@define-color sidebar_border_color @window_bg_color;
+@define-color sidebar_backdrop_color @window_bg_color;
+@define-color theme_selected_bg_color alpha(@accent_color, 0.15);
+@define-color theme_selected_fg_color @accent_color;
+
+@import "thunar.css";

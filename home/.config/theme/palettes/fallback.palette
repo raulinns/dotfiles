@@ -1,0 +1,20 @@
+# Used until a wallpaper palette exists (first install without wallpapers).
+bg         = 121318
+bg_dark    = 0d0e13
+surface    = 1e1f25
+surface2   = 292a2f
+border     = 45464f
+comment    = 8f909a
+fg         = e3e1e9
+fg_dark    = c6c6d0
+accent     = b5c4ff
+accent_dim = 344479
+accent2    = e3badb
+on_accent  = 1c2d61
+red        = ffb4ab
+green      = 8fbf7f
+yellow     = e0b15a
+orange     = e8814a
+blue       = b5c4ff
+purple     = c1c5dd
+cyan       = dce1ff
