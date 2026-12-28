@@ -13,7 +13,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({ { import = "raulin.plugins" } }, {
     checker = {
-        enabled = true,
+        enabled = false,
         notify = false,
     },
     change_detection = {
