@@ -7,12 +7,13 @@ return {
             require("telescope").setup({
                 pickers = {
                     live_grep = {
-                        file_ignore_patterns = { "node_modules", ".git", ".venv" },
+                        file_ignore_patterns = { "node_modules", ".venv" },
                         additional_args = function(_)
-                            return { "--hidden" }
+                            return { "--hidden", "--glob", "!**/.git" }
                         end,
                     },
                     find_files = {
+                        find_command = { "rg", "--files", "--color", "never", "--glob", "!**/.git" },
                         file_ignore_patterns = { "node_modules", ".venv" },
                         hidden = true,
                     },
