@@ -1,3 +1,6 @@
+-- Tambahkan Mason bin ke PATH agar formatter (prettier, stylua, dll) bisa ditemukan
+vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin:" .. vim.env.PATH
+
 vim.opt.nu = true
 vim.opt.relativenumber = true
 
@@ -27,4 +30,3 @@ vim.opt.updatetime = 250
 
 -- vim.opt.colorcolumn "80"
 vim.opt.winborder = 'rounded'
-
