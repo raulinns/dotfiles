@@ -17,6 +17,7 @@ return {
                     },
                 },
                 hls = {
+                    cmd = { "haskell-language-server-wrapper", "--lsp", "--log-level", "Error" },
                     settings = {
                         haskell = {
                             plugin = {
@@ -29,7 +30,7 @@ return {
                         },
                     },
                 },
-                clangd = {},
+                clangd = { cmd = { "clangd", "--log=error" } },
                 ts_ls = {},
                 cssls = {},
                 html = {},
