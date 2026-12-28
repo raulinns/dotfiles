@@ -23,7 +23,6 @@ Konfigurasi Neovim personal berbasis [lazy.nvim](https://github.com/folke/lazy.n
     ├── luasnip.lua
     └── plugins/
         ├── autocompletion.lua  # nvim-cmp + LuaSnip + UltiSnips
-        ├── auto-save.lua
         ├── bracket.lua
         ├── bufferline.lua
         ├── colorscheme.lua     # Gruvbox (hard, transparent)
@@ -31,6 +30,7 @@ Konfigurasi Neovim personal berbasis [lazy.nvim](https://github.com/folke/lazy.n
         ├── formatting.lua
         ├── gitstuff.lua        # Gitsigns + Fugitive + LazyGit
         ├── harpoon.lua         # Harpoon2 file marks
+        ├── image.lua           # Gambar, PDF, dan rumus di dalam Neovim
         ├── java-lsp.lua        # JDTLS untuk Java
         ├── latex.lua
         ├── lsp.lua             # Mason + nvim-lspconfig
@@ -39,7 +39,6 @@ Konfigurasi Neovim personal berbasis [lazy.nvim](https://github.com/folke/lazy.n
         ├── neotree.lua         # File explorer
         ├── noice.lua           # UI untuk messages/cmdline
         ├── oil.lua             # File manager sebagai buffer
-        ├── pdfview.lua
         ├── plantuml.lua
         ├── surround.lua        # nvim-surround
         ├── telescope.lua       # Fuzzy finder
