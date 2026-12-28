@@ -38,4 +38,4 @@ hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5, bezier = "e
 
 -- Border: smooth colour change, plus a slowly rotating gradient on the active window
 hl.animation({ leaf = "border",      enabled = true, speed = 8,   bezier = "easeOutQuint" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 60,  bezier = "linear", style = "loop" })
+hl.animation({ leaf = "borderangle", enabled = false, speed = 60,  bezier = "linear", style = "loop" })
