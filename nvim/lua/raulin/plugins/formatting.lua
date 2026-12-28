@@ -1,5 +1,16 @@
 return {
     "stevearc/conform.nvim",
+    cmd = { "ConformInfo" },
+    keys = {
+        {
+            "<leader>gF",
+            function()
+                require("conform").format({ async = true, lsp_fallback = true })
+            end,
+            mode = "n",
+            desc = "Format file",
+        },
+    },
     opts = {
         formatters = {
             prettier = {
@@ -12,24 +23,29 @@ return {
                 },
             },
 
-            -- Untuk C, C++, C#
+            prettier_javascript = {
+                command = "prettier",
+                stdin = true,
+                args = {
+                    "--stdin-filepath",
+                    "$FILENAME",
+                    "--tab-width=2",
+                    "--use-tabs=false",
+                },
+            },
+
             ["clang-format"] = {
                 stdin = true,
-                -- Menggunakan file .clang-format di proyek lebih disarankan
-                -- daripada mengatur style di sini
-                args = { "--style={BasedOnStyle: llvm, IndentWidth: 4}" },
+                args = { "--assume-filename", "$FILENAME" },
             },
 
-            -- Untuk Java
             ["google-java-format"] = {
                 stdin = true,
-                prepend_args = { "--aosp" }, -- Use AOSP style for 4-space indentation
+                prepend_args = { "--aosp" },
             },
 
-            -- Untuk Haskell
             fourmolu = {
                 stdin = true,
-                -- Menggunakan --stdin-input-file agar bisa membaca konfigurasi proyek
                 args = {
                     "--stdin-input-file",
                     "$FILENAME",
@@ -37,7 +53,6 @@ return {
                 },
             },
 
-            -- Untuk Lua
             stylua = {
                 stdin = true,
                 args = {
@@ -51,10 +66,7 @@ return {
 
             ["tex-fmt"] = {
                 stdin = true,
-                prepend_args = {
-                    "--tabsize",
-                    "4",
-                },
+                prepend_args = { "--tabsize", "4" },
             },
         },
 
@@ -64,24 +76,27 @@ return {
             java = { "google-java-format" },
             c = { "clang-format" },
             cpp = { "clang-format" },
-            hpp = { "clang-format" },
             cs = { "clang-format" },
 
-            javascript = { "prettier" },
-            typescript = { "prettier" },
-            javascriptreact = { "prettier" },
-            typescriptreact = { "prettier" },
+            javascript = { "prettier_javascript" },
+            typescript = { "prettier_javascript" },
+            javascriptreact = { "prettier_javascript" },
+            typescriptreact = { "prettier_javascript" },
             css = { "prettier" },
             scss = { "prettier" },
             html = { "prettier" },
             json = { "prettier" },
             yaml = { "prettier" },
             markdown = { "prettier" },
+
             go = { "gofmt" },
             tex = { "tex-fmt" },
+            php = { "php_cs_fixer" },
         },
+
+        -- format_on_save = {
+        --     timeout_ms = 1000,
+        --     lsp_fallback = true,
+        -- },
     },
-    vim.keymap.set({ "n" }, "<leader>gF", function()
-        require("conform").format()
-    end, { desc = "Format file" }),
 }
