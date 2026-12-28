@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/python3 -IS
 """Circular status modules for Waybar.
 
 Usage: ring.py cpu|ram|temp|disk|bat|vol
@@ -108,7 +108,7 @@ def cpu():
     l1, l5, l15 = os.getloadavg()
     tip = (f"CPU  {pct:.0f}%\n"
            f"Frequency  {sum(freqs) / len(freqs) / 1000:.2f} GHz (average of {len(freqs)} threads)\n" if freqs else f"CPU  {pct:.0f}%\n")
-    tip += f"Load  {l1:.2f}  {l5:.2f}  {l15:.2f}\n\nTop processes\n{top('pcpu')}"
+    tip += f"Load  {l1:.2f}  {l5:.2f}  {l15:.2f}"
     out(pct, tip, level(pct))
 
 
@@ -120,8 +120,7 @@ def ram():
     sw_t, sw_f = m.get("SwapTotal", 0), m.get("SwapFree", 0)
     g = lambda kb: kb / 1024 / 1024
     tip = (f"RAM  {pct:.0f}%\nUsed  {g(used):.1f} / {g(total):.1f} GiB\nAvailable  {g(avail):.1f} GiB\n"
-           f"Cache  {g(m.get('Cached', 0)):.1f} GiB\nSwap  {g(sw_t - sw_f):.1f} / {g(sw_t):.1f} GiB\n\n"
-           f"Top processes\n{top('pmem')}")
+           f"Cache  {g(m.get('Cached', 0)):.1f} GiB\nSwap  {g(sw_t - sw_f):.1f} / {g(sw_t):.1f} GiB")
     out(pct, tip, level(pct, 80, 92))
 
 
