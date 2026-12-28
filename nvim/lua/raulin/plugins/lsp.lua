@@ -50,7 +50,7 @@ return {
             end
 
             vim.keymap.set("n", "<leader>m", ":Mason<CR>")
-            vim.keymap.set("n", "<leader>mu", ":MasonUpdate<CR>")
+            vim.keymap.set("n", "<leader>M", ":MasonUpdate<CR>")
         end,
     },
 

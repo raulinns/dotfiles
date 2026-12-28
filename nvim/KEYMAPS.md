@@ -106,7 +106,7 @@
 | Keymap | Mode | Aksi |
 |---|---|---|
 | `<leader>m` | Normal | Buka Mason |
-| `<leader>mu` | Normal | Update Mason |
+| `<leader>M` | Normal | Update Mason |
 
 ---
 
