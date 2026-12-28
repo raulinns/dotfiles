@@ -27,6 +27,20 @@ return {
         dependencies = {
             "nvim-lua/plenary.nvim",
         },
+        config = function()
+            vim.g.lazygit_floating_window_use_plenary = 0
+
+            local function open_lazygit()
+                require("lazygit").lazygit()
+
+                local buf = vim.api.nvim_get_current_buf()
+                if vim.api.nvim_buf_is_valid(buf) then
+                    vim.bo[buf].modified = false
+                end
+            end
+
+            vim.api.nvim_create_user_command("LazyGit", open_lazygit, {})
+        end,
         -- setting the keybinding for LazyGit with 'keys' is recommended in
         -- order to load the plugin when the command is run for the first time
         keys = {

@@ -23,7 +23,6 @@ Konfigurasi Neovim personal berbasis [lazy.nvim](https://github.com/folke/lazy.n
     ├── luasnip.lua
     └── plugins/
         ├── autocompletion.lua  # nvim-cmp + LuaSnip + UltiSnips
-        ├── auto-save.lua
         ├── bracket.lua
         ├── bufferline.lua
         ├── colorscheme.lua     # Gruvbox (hard, transparent)
@@ -31,16 +30,15 @@ Konfigurasi Neovim personal berbasis [lazy.nvim](https://github.com/folke/lazy.n
         ├── formatting.lua
         ├── gitstuff.lua        # Gitsigns + Fugitive + LazyGit
         ├── harpoon.lua         # Harpoon2 file marks
+        ├── image.lua           # Gambar, PDF, dan rumus di dalam Neovim
         ├── java-lsp.lua        # JDTLS untuk Java
         ├── latex.lua
         ├── lsp.lua             # Mason + nvim-lspconfig
         ├── lualine.lua         # Status line
-        ├── markdown-preview.lua
         ├── navic.lua           # Breadcrumb di winbar
         ├── neotree.lua         # File explorer
         ├── noice.lua           # UI untuk messages/cmdline
         ├── oil.lua             # File manager sebagai buffer
-        ├── pdfview.lua
         ├── plantuml.lua
         ├── surround.lua        # nvim-surround
         ├── telescope.lua       # Fuzzy finder
@@ -49,7 +47,7 @@ Konfigurasi Neovim personal berbasis [lazy.nvim](https://github.com/folke/lazy.n
         ├── trouble.lua         # Diagnostics list
         ├── ts-comments.lua
         ├── undotree.lua
-        └── yazi.lua            # Terminal file manager
+        └── superfile.lua       # Integrasi lokal terminal file manager
 ```
 
 ## Plugins Utama
@@ -66,7 +64,7 @@ Konfigurasi Neovim personal berbasis [lazy.nvim](https://github.com/folke/lazy.n
 | [LuaSnip](https://github.com/L3MON4D3/LuaSnip) | Snippet engine |
 | [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim) | File explorer |
 | [oil.nvim](https://github.com/stevearc/oil.nvim) | File manager sebagai buffer |
-| [yazi.nvim](https://github.com/mikavilpas/yazi.nvim) | Terminal file manager |
+| [Superfile](https://superfile.dev/) | Terminal file manager dalam floating window lokal |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git signs & blame |
 | [vim-fugitive](https://github.com/tpope/vim-fugitive) | Git commands |
 | [lazygit.nvim](https://github.com/kdheepak/lazygit.nvim) | LazyGit TUI |
@@ -81,7 +79,6 @@ Konfigurasi Neovim personal berbasis [lazy.nvim](https://github.com/folke/lazy.n
 | [nvim-navic](https://github.com/SmiteshP/nvim-navic) | Breadcrumb di winbar |
 | [nvim-navbuddy](https://github.com/SmiteshP/nvim-navbuddy) | Navigasi simbol LSP |
 | [todo-comments.nvim](https://github.com/folke/todo-comments.nvim) | Highlight TODO/FIXME |
-| [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim) | Preview Markdown di browser |
 
 ## LSP yang Dikonfigurasi
 

@@ -1,11 +1,13 @@
 return {
-  "lervag/vimtex",
-  lazy = false,     -- we don't want to lazy load VimTeX
-  -- tag = "v2.15", -- uncomment to pin to a specific release
-  init = function()
-    -- VimTeX configuration goes here, e.g.
-    vim.g.vimtex_view_method = "zathura"
-    vim.g.vimtex_compiler_method = "arara"
-    vim.g.vimtex_quickfix_mode = 0
-  end
+    "lervag/vimtex",
+    lazy = false, -- we don't want to lazy load VimTeX
+    -- tag = "v2.15", -- uncomment to pin to a specific release
+    init = function()
+        -- VimTeX configuration goes here, e.g.
+        vim.g.vimtex_view_method = "general"
+        vim.g.vimtex_view_general_viewer = "Stirling-PDF"
+        vim.g.vimtex_view_general_options = "@pdf"
+        vim.g.vimtex_compiler_method = "arara"
+        vim.g.vimtex_quickfix_mode = 0
+    end,
 }

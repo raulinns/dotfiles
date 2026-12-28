@@ -12,6 +12,11 @@ vim.keymap.set("n", "<C-Down>", ":wincmd j<CR>")
 vim.keymap.set("n", "<C-Left>", ":wincmd h<CR>")
 vim.keymap.set("n", "<C-Right>", ":wincmd l<CR>")
 
+vim.keymap.set("n", "<C-S-h>", "<Cmd>bprevious<CR>", { desc = "Previous buffer" })
+vim.keymap.set("n", "<C-S-j>", "<Cmd>bnext<CR>", { desc = "Next buffer" })
+vim.keymap.set("n", "<C-S-k>", "<Cmd>bprevious<CR>", { desc = "Previous buffer" })
+vim.keymap.set("n", "<C-S-l>", "<Cmd>bnext<CR>", { desc = "Next buffer" })
+
 vim.keymap.set("n", "<S-k>", ":wincmd k<CR>")
 vim.keymap.set("n", "<S-j>", ":wincmd j<CR>")
 vim.keymap.set("n", "<S-h>", ":wincmd h<CR>")
