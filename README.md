@@ -30,9 +30,9 @@ Nothing is deleted: files in the way go to `~/dotfiles-backup/<timestamp>/`.
 The installer also uninstalls Nautilus and Dolphin (pacman asks first; skip with `--no-remove`)
 and moves the old Serpantinum config to the backup folder.
 
-Layout: `home/` mirrors `$HOME`; `install.sh` symlinks every file in it.
-`archive/legacy-2026-11/` keeps the previous flat configs. `nvim/` and `tmux/` are the older
-standalone directories (not touched by the installer).
+Layout: `home/` mirrors `$HOME`; `install.sh` symlinks every file in it, `.zshrc` and `.tmux.conf` included.
+`nvim/` is linked as a whole folder to `~/.config/nvim`. The installer also fetches Zinit (zsh) and TPM (tmux)
+when they are missing. `archive/legacy-2026-11/` keeps the previous flat configs.
 
 ## Keybinds (`SUPER` = Super)
 

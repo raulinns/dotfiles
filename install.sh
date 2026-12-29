@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hyprland + Waybar + wofi + swaync dotfiles installer (Arch).
+# Hyprland + Waybar + wofi + swaync + Neovim + zsh + tmux dotfiles installer (Arch).
 # Colours come from the current wallpaper (matugen); keybinds are the author's own.
 #
 #   ./install.sh                  packages + remove old apps + symlinks + theme
@@ -51,7 +51,9 @@ PACKAGES=(
     networkmanager network-manager-applet bluez bluez-utils blueman
     polkit-gnome gnome-keyring thunar power-profiles-daemon
     adw-gtk-theme papirus-icon-theme qt6ct ttf-jetbrains-mono-nerd
-    python jq curl
+    python jq curl git base-devel unzip atuin lazygit superfile
+    # Neovim: search, parsers, language servers, and image/PDF previews
+    neovim ripgrep fd tree-sitter-cli nodejs npm imagemagick ghostscript poppler
 )
 
 install_packages() {
@@ -84,20 +86,39 @@ remove_old() {
 }
 
 # ---------------------------------------------------------------- symlinks
+link_one() {
+    local src="$1" rel="$2" dst="$HOME/$2"
+    if [ -L "$dst" ] && [ "$(readlink -f "$dst")" = "$(readlink -f "$src")" ]; then
+        return 0                                       # already linked
+    fi
+    backup "$dst"
+    run mkdir -p "$(dirname "$dst")"
+    run ln -s "$src" "$dst"
+    echo "  linked    $rel"
+}
+
 link_all() {
     say "Linking dotfiles into $HOME (backups: $BACKUP)"
-    local f rel dst
+    local f
     while IFS= read -r -d '' f; do
-        rel="${f#"$SRC"/}"
-        dst="$HOME/$rel"
-        if [ -L "$dst" ] && [ "$(readlink -f "$dst")" = "$(readlink -f "$f")" ]; then
-            continue                                   # already linked
-        fi
-        backup "$dst"
-        run mkdir -p "$(dirname "$dst")"
-        run ln -s "$f" "$dst"
-        echo "  linked    $rel"
-    done < <(find "$SRC" -type f -print0 | sort -z)
+        link_one "$f" "${f#"$SRC"/}"
+    done < <(find "$SRC" -type f -not -path '*/__pycache__/*' -not -name '*.t3-capture-backup-*' -print0 | sort -z)
+    link_one "$REPO/nvim" .config/nvim                 # whole folder, so new files are tracked too
+}
+
+# ---------------------------------------------------------------- shell + tmux plugins
+clone_once() {
+    [ -d "$2" ] && { echo "  present   ${2#"$HOME"/}"; return 0; }
+    run git clone --depth 1 "$1" "$2" || echo "  skipped: could not clone $1. Run install.sh again when online."
+}
+
+setup_plugins() {
+    say "Plugin managers: Zinit (zsh) and TPM (tmux)"
+    clone_once https://github.com/zdharma-continuum/zinit.git "${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
+    clone_once https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
+    if command -v tmux >/dev/null && { [ "$DRY" = 1 ] || [ -x "$HOME/.tmux/plugins/tpm/bin/install_plugins" ]; }; then
+        run "$HOME/.tmux/plugins/tpm/bin/install_plugins" || echo "  skipped: open tmux and press prefix + I to install its plugins."
+    fi
 }
 
 # ---------------------------------------------------------------- Thunar
@@ -171,10 +192,12 @@ Done. Steps that need root or a re-login:
 
 Keybinds: Super+Space launcher, Super+V clipboard, Super+G notification centre,
 Super+Shift+W wallpaper picker (re-colours everything), Super+Shift+C colour picker.
+
+Neovim installs its plugins, parsers and language servers the first time you open it.
 MSG
 }
 
 [ "$DO_PKG" = 1 ] && install_packages
 [ "$DO_REMOVE" = 1 ] && remove_old
-[ "$DO_LINK" = 1 ] && link_all
+if [ "$DO_LINK" = 1 ]; then link_all; setup_plugins; fi
 post_install
