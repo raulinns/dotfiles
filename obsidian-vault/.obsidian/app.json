@@ -1,0 +1,24 @@
+{
+  "strictLineBreaks": true,
+  "showLineNumber": true,
+  "defaultViewMode": "source",
+  "livePreview": false,
+  "spellcheck": false,
+  "alwaysUpdateLinks": true,
+  "showInlineTitle": false,
+  "vimMode": false,
+  "pdfExportSettings": {
+    "includeName": true,
+    "pageSize": "A4",
+    "landscape": true,
+    "margin": "0",
+    "downscalePercent": 100
+  },
+  "readableLineLength": true,
+  "promptDelete": false,
+  "propertiesInDocument": "source",
+  "foldHeading": true,
+  "showIndentGuide": true,
+  "rightToLeft": false,
+  "foldIndent": true
+}

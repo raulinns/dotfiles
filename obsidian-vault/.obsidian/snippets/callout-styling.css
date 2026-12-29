@@ -1,0 +1,215 @@
+/*
+Primary v1.4.0-inspired callouts, adapted for current Obsidian.
+Source: https://github.com/primary-theme/obsidian/releases/tag/v.1.4.0
+*/
+
+.callout {
+  --callout-blend-mode: normal;
+  overflow: hidden;
+  border: 1px solid rgba(var(--callout-color), 0.28);
+  border-radius: 10px;
+  background: transparent;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.callout:hover {
+  border-color: rgba(var(--callout-color), 0.42);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.1),
+    0 6px 16px rgba(0, 0, 0, 0.14);
+}
+
+.callout-title {
+  padding: 0.65em 0.9em;
+  background: rgba(var(--callout-color), 0.18);
+  border-radius: 9px 9px 0 0;
+}
+
+.callout.is-collapsed .callout-title {
+  border-radius: 9px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.callout-content {
+  padding: 0.35em 1em 0.8em;
+  background: var(--background-primary);
+  border-radius: 0 0 9px 9px;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.callout-content > :first-child {
+  margin-top: 0.55em;
+}
+
+.callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+.callout-icon,
+.callout-fold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(var(--callout-color));
+}
+
+.callout-icon svg,
+.callout-fold svg {
+  width: 1em;
+  height: 1em;
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout {
+  padding-bottom: 6px;
+}
+
+/* Primary's standard callout palette. */
+.callout[data-callout="note"] {
+  --callout-color: 145, 125, 105;
+}
+
+.callout[data-callout="abstract"] {
+  --callout-color: 34, 152, 225;
+  --callout-icon: lucide-loader;
+}
+
+.callout[data-callout="summary"] {
+  --callout-color: 255, 221, 88;
+  --callout-icon: lucide-align-justify;
+}
+
+.callout[data-callout="tldr"] {
+  --callout-color: 240, 180, 225;
+  --callout-icon: lucide-clock-4;
+}
+
+.callout[data-callout="tldr"] .callout-title-inner {
+  text-transform: uppercase;
+}
+
+.callout[data-callout="info"],
+.callout[data-callout="todo"] {
+  --callout-color: 0, 171, 197;
+}
+
+.callout[data-callout="todo"] {
+  --callout-icon: lucide-square-check;
+}
+
+.callout[data-callout="tip"],
+.callout[data-callout="hint"] {
+  --callout-color: 70, 206, 185;
+}
+
+.callout[data-callout="tip"] {
+  --callout-icon: lucide-clover;
+}
+
+.callout[data-callout="hint"] {
+  --callout-icon: lucide-search;
+}
+
+.callout[data-callout="important"] {
+  --callout-color: 244, 87, 93;
+  --callout-icon: lucide-asterisk;
+}
+
+.callout[data-callout="question"],
+.callout[data-callout="faq"] {
+  --callout-color: 130, 190, 235;
+}
+
+.callout[data-callout="help"] {
+  --callout-color: 150, 95, 255;
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+  --callout-color: 255, 161, 32;
+}
+
+.callout[data-callout="fail"],
+.callout[data-callout="failure"],
+.callout[data-callout="missing"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"] {
+  --callout-color: 226, 72, 86;
+}
+
+.callout[data-callout="error"] {
+  --callout-icon: lucide-circle-alert;
+}
+
+.callout[data-callout="bug"] {
+  --callout-color: 206, 91, 124;
+}
+
+.callout[data-callout="example"] {
+  --callout-color: 173, 102, 234;
+}
+
+/* Primary v1.4.0 custom callouts. */
+.callout[data-callout="pro"] {
+  --callout-color: 147, 241, 62;
+  --callout-icon: lucide-thumbs-up;
+}
+
+.callout[data-callout="con"] {
+  --callout-color: 255, 75, 75;
+  --callout-icon: lucide-thumbs-down;
+}
+
+.callout[data-callout="idea"] {
+  --callout-color: 247, 141, 25;
+  --callout-icon: lucide-lightbulb;
+}
+
+.callout[data-callout="morning"] {
+  --callout-color: 149, 197, 194;
+  --callout-icon: lucide-coffee;
+}
+
+.callout:is([data-callout*="celebrate"], [data-callout*="success"]) {
+  --callout-color: 100, 175, 255;
+  --callout-icon: lucide-party-popper;
+}
+
+.callout:is([data-callout*="celebrate"], [data-callout*="success"]) .callout-title {
+  color: var(--text-normal);
+  background: linear-gradient(
+    45deg,
+    rgba(239, 146, 175, 0.44),
+    rgba(123, 215, 233, 0.44),
+    rgba(129, 225, 165, 0.44),
+    rgba(255, 218, 43, 0.44)
+  );
+  background-size: 800% 800%;
+  animation: endra-callout-celebrate 15s ease infinite;
+}
+
+.callout:is([data-callout*="celebrate"], [data-callout*="success"]) .callout-icon {
+  color: var(--text-normal);
+  transform: rotate(-18deg);
+}
+
+@keyframes endra-callout-celebrate {
+  0%, 100% {
+    background-position: 0% 47%;
+  }
+
+  50% {
+    background-position: 100% 54%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .callout,
+  .callout:is([data-callout*="celebrate"], [data-callout*="success"]) .callout-title {
+    transition: none;
+    animation: none;
+  }
+}

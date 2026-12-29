@@ -16,3 +16,8 @@ obsidian/
 
 __pycache__/
 *.pyc
+
+# Obsidian files that hold vault content
+obsidian-vault/.obsidian/workspace*.json
+obsidian-vault/.obsidian/plugins/obsidian-completr/scanned_words.txt
+obsidian-vault/.obsidian/plugins/text-extractor/cache/

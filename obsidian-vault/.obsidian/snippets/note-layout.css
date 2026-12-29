@@ -1,0 +1,86 @@
+/* @settings
+name: Endra Note Layout
+id: endra-note-layout
+settings:
+  - id: endra-content-width
+    title: Lebar maksimum catatan
+    description: Gunakan nilai CSS seperti 900px, 1200px, atau 100%.
+    type: variable-text
+    default: 1000px
+  - id: endra-table-width
+    title: Lebar tabel
+    description: Persentase lebar tabel terhadap area catatan.
+    type: variable-number-slider
+    default: 100
+    min: 40
+    max: 100
+    step: 5
+    format: "%"
+*/
+
+body {
+  --endra-content-width: 800px;
+  --endra-table-width: 100%;
+}
+
+/* Lebar maksimum dapat diubah lewat Style Settings dan tetap responsif. */
+.markdown-source-view.mod-cm6 .cm-sizer,
+.markdown-reading-view .markdown-preview-sizer {
+  width: min(100%, var(--endra-content-width)) !important;
+  max-width: var(--endra-content-width) !important;
+  margin-inline: auto !important;
+  box-sizing: border-box;
+}
+
+/* Source mode: semua baris membungkus di dalam panel, termasuk URL panjang. */
+.markdown-source-view.mod-cm6 .cm-scroller {
+  overflow-x: hidden !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-source-view.mod-cm6 .cm-line {
+  max-width: 100%;
+  min-width: 0;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+
+/* H1 konsisten di source, live preview, dan reading view. */
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  text-align: center !important;
+}
+
+/* Lebar tabel dapat diubah melalui Style Settings tanpa memotong isi sel. */
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-embed-block table {
+  width: var(--endra-table-width) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  margin-block: 0em !important;
+  table-layout: fixed;
+}
+
+/* Jarak tabel ke blok sebelum/sesudah dibuat rapat tanpa menempel. */
+.markdown-rendered .table-wrapper,
+.markdown-source-view.mod-cm6 .cm-embed-block:has(table) {
+  margin-block: 0.5em !important;
+}
+
+.markdown-rendered .table-wrapper > table,
+.markdown-source-view.mod-cm6 .cm-embed-block table {
+  margin-block: 0 !important;
+}
+
+.markdown-rendered :is(th, td),
+.markdown-source-view.mod-cm6 .cm-embed-block :is(th, td) {
+  min-width: 0;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: none;
+}

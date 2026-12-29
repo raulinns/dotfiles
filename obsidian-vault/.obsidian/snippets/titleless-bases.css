@@ -1,0 +1,35 @@
+/*===============================================================*/
+
+/* Rosaline Bases Hidden Toolbars Snippet for AnuPpuccin */
+
+
+/*
+my bases alterations per this post: 
+https://www.reddit.com/r/ObsidianMD/comments/1s96asw/finished_making_my_vault_cute/
+*/
+
+
+/* move bases header to top of panel when tab title is enabled but hidden */
+
+.workspace-leaf-content[data-type="bases"] .view-content {
+  margin-top: -38px;
+  z-index: 1;
+}
+
+
+/* hide bases header/toolbar in embedded bases */
+
+.bases-embed .bases-header{
+  display: none !important;
+}
+
+
+/* you can customise embedded bases item label styles here: */
+
+.bases-embed .bases-cards-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*===============================================================*/

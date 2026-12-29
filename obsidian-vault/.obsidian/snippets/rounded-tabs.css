@@ -1,0 +1,18 @@
+/*===============================================================
+
+rounded tabs
+
+'safari style vanilla' must be enabled in the anuppuccin style settings
+
+*===============================================================*/
+
+.anp-safari-tab-toggle .workspace-split.mod-vertical.mod-root .workspace-tabs .workspace-tab-header-container .workspace-tab-header-container-inner .workspace-tab-header:not(.is-active) {
+  border-radius: 20px;
+  padding-left: 10px;
+
+}
+
+.anp-safari-tab-toggle .workspace-split.mod-vertical.mod-root .workspace-tabs .workspace-tab-header-container .workspace-tab-header-container-inner .workspace-tab-header.is-active {
+  border-radius: 20px;
+  padding-left: 10px;
+}

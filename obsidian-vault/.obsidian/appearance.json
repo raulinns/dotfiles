@@ -1,0 +1,24 @@
+{
+  "enabledCssSnippets": [
+    "calendar",
+    "rainbow-folder",
+    "dashboard-card",
+    "rounded-tabs",
+    "endra-palette",
+    "dashboard-callouts",
+    "note-layout",
+    "link-styling",
+    "callout-styling"
+  ],
+  "cssTheme": "Cupertino",
+  "theme": "obsidian",
+  "baseFontSize": 18,
+  "baseFontSizeAction": true,
+  "nativeMenus": false,
+  "showRibbon": false,
+  "showViewHeader": true,
+  "textFontFamily": "Plus Jakarta Sans,Inter,sans-serif",
+  "interfaceFontFamily": "Plus Jakarta Sans,Inter,sans-serif",
+  "accentColor": "",
+  "monospaceFontFamily": "JetBrains Mono"
+}

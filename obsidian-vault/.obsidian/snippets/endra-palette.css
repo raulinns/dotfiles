@@ -1,0 +1,351 @@
+/*===============================================================
+  Endra Palette — Obsidian Makeover
+  Dark gray background, cohesive red accent, blue links
+===============================================================*/
+
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+  DARK THEME
+  .theme-dark.ctp-mocha = same specificity as theme.css → menang
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+.theme-dark.ctp-mocha,
+.theme-dark {
+  --ctp-crust: 17, 17, 17;
+  --ctp-base: 22, 22, 21;
+  --ctp-mantle: 27, 27, 27;
+  --ctp-surface0: 27, 27, 27;
+  --ctp-surface1: 37, 37, 36;
+  --ctp-surface2: 49, 49, 48;
+
+  --ctp-text: 224, 224, 222;
+  --ctp-subtext1: 180, 180, 178;
+  --ctp-subtext0: 140, 140, 138;
+  --ctp-overlay2: 130, 130, 128;
+  --ctp-overlay1: 110, 110, 108;
+  --ctp-overlay0: 90, 90, 88;
+
+  --ctp-accent: 245, 60, 60 !important;
+  --ctp-red: 245, 60, 60;
+  --ctp-maroon: 245, 60, 60;
+  --ctp-flamingo: 245, 60, 60;
+  --ctp-rosewater: 245, 60, 60;
+
+  --ctp-blue: 53, 162, 211;
+  --ctp-sky: 53, 162, 211;
+  --ctp-sapphire: 53, 162, 211;
+
+  /* Belt-and-suspenders: override Obsidian vars langsung */
+  --background-primary: rgb(22, 22, 21);
+  --background-primary-alt: rgb(27, 27, 27);
+  --background-secondary: rgb(27, 27, 27);
+  --background-secondary-alt: rgb(17, 17, 17);
+  --background-modifier-border: rgb(27, 27, 27);
+  --background-modifier-border-hover: rgb(37, 37, 36);
+  --background-modifier-hover: rgba(224, 224, 222, 0.075);
+  --background-modifier-form-field: rgba(17, 17, 17, 0.3);
+  --background-modifier-cover: rgba(27, 27, 27, 0.4);
+
+  --color-base-00: rgb(17, 17, 17);
+  --color-base-10: rgb(27, 27, 27);
+  --color-base-20: rgb(22, 22, 21);
+  --color-base-25: rgb(27, 27, 27);
+  --color-base-30: rgb(37, 37, 36);
+  --color-base-35: rgb(49, 49, 48);
+  --color-base-40: rgb(90, 90, 88);
+  --color-base-50: rgb(110, 110, 108);
+  --color-base-60: rgb(130, 130, 128);
+  --color-base-70: rgb(140, 140, 138);
+  --color-base-100: rgb(224, 224, 222);
+
+  --text-normal: rgb(224, 224, 222);
+  --text-muted: rgb(130, 130, 128);
+  --text-faint: rgb(140, 140, 138);
+  --text-on-accent: rgb(22, 22, 21);
+
+  /* Heading — H1-H3 soft red, H4-H6 normal */
+  --h1-color: rgb(245, 100, 100);
+  --h2-color: rgb(235, 135, 135);
+  --h3-color: rgb(225, 170, 170);
+
+  /* Link */
+  --link-color: rgb(53, 162, 211);
+  --link-decoration-color: rgba(53, 162, 211, 0.4);
+  --link-decoration-hover-color: rgb(53, 162, 211);
+  --link-unresolved-color: rgba(53, 162, 211, 0.7);
+  --link-external-color: rgb(53, 162, 211);
+  --link-external-color-hover: rgb(80, 180, 230);
+
+  /* Font — override di semua level chain biar gak kena timpa Obsidian */
+  --font-text-override: "Inter", "Plus Jakarta Sans", sans-serif;
+  --font-text-theme: "Inter", "Plus Jakarta Sans", sans-serif;
+  --font-interface: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-monospace: "Source Code Pro", monospace;
+}
+
+/* Dark — internal links (element direct override) */
+.theme-dark .cm-hmd-internal-link { color: rgb(53, 162, 211); }
+.theme-dark .markdown-rendered .internal-link { color: rgb(53, 162, 211); }
+.theme-dark .cm-url { color: rgb(53, 162, 211); }
+.theme-dark .external-link { color: rgb(53, 162, 211); }
+
+.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: rgb(245, 60, 60);
+}
+
+.theme-dark ::-webkit-scrollbar-thumb {
+  background: rgba(224, 224, 222, 0.15);
+}
+.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 224, 222, 0.25);
+}
+
+/* Dark — folder & file nav items */
+.theme-dark .nav-folder-title-content,
+.theme-dark .nav-file-title-content {
+  color: rgb(255, 255, 255) !important;
+}
+.theme-dark .nav-folder-title.is-active .nav-folder-title-content,
+.theme-dark .nav-file-title.is-active .nav-file-title-content,
+.theme-dark .nav-folder-title:hover .nav-folder-title-content,
+.theme-dark .nav-file-title:hover .nav-file-title-content {
+  color: rgb(245, 60, 60) !important;
+}
+
+/*===============================================================
+  HEADING GRADIENTS — H1-H3 gradient text (seperti bold)
+===============================================================*/
+
+.theme-dark .cm-header-1,
+.theme-dark .markdown-rendered h1 {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, rgb(245, 100, 100), rgb(255, 150, 130)) !important;
+}
+.theme-dark .cm-header-2,
+.theme-dark .markdown-rendered h2 {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, rgb(235, 135, 135), rgb(245, 175, 155)) !important;
+}
+.theme-dark .cm-header-3,
+.theme-dark .markdown-rendered h3 {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, rgb(225, 170, 170), rgb(235, 195, 185)) !important;
+}
+
+/*===============================================================
+  TEXT FORMATTING — bold, italic, highlight, code, tag
+  Inspired by Obsidianite's gradient bold + palette coherence
+===============================================================*/
+
+/* BOLD — gradient merah→coral (seperti Obsidianite) */
+.theme-dark .cm-strong,
+.theme-dark strong {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: rgb(245, 60, 60);
+  background-image: linear-gradient(62deg, #F53C3C 0%, #FF7043 100%) !important;
+}
+
+/* ITALIC — teal (komplementer merah, seimbang) */
+.theme-dark .cm-em,
+.theme-dark em {
+  color: rgb(77, 182, 172) !important;
+}
+
+/* HIGHLIGHT/MARK — background merah transparan */
+.theme-dark .cm-highlight,
+.theme-dark mark,
+.theme-dark .cm-formatting-highlight {
+  background-color: rgba(245, 60, 60, 0.25) !important;
+}
+
+/* STRIKETHROUGH — abu-abu redup */
+.theme-dark .cm-strikethrough,
+.theme-dark del {
+  color: rgb(136, 136, 135) !important;
+}
+
+/* INLINE CODE — bg lebih terang, text hangat */
+.theme-dark .cm-inline-code,
+.theme-dark code:not(.cm-comment) {
+  color: rgb(230, 200, 160) !important;
+  background-color: rgba(245, 245, 245, 0.06) !important;
+}
+
+/* TAGS — biru link transparan */
+.theme-dark .cm-hashtag,
+.theme-dark .cm-hashtag-begin,
+.theme-dark .cm-hashtag-end,
+.theme-dark .tag {
+  background-color: rgba(53, 162, 211, 0.15) !important;
+  color: rgb(53, 162, 211) !important;
+}
+
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+  LIGHT THEME
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+.theme-light.ctp-latte,
+.theme-light {
+  --ctp-crust: 226, 226, 225;
+  --ctp-base: 238, 238, 237;
+  --ctp-mantle: 248, 248, 247;
+  --ctp-surface0: 220, 220, 219;
+  --ctp-surface1: 210, 210, 209;
+  --ctp-surface2: 196, 196, 195;
+
+  --ctp-text: 40, 40, 39;
+  --ctp-subtext1: 80, 80, 79;
+  --ctp-subtext0: 120, 120, 119;
+  --ctp-overlay2: 150, 150, 148;
+  --ctp-overlay1: 170, 170, 168;
+  --ctp-overlay0: 190, 190, 188;
+
+  --ctp-accent: 245, 60, 60 !important;
+  --ctp-red: 245, 60, 60;
+  --ctp-maroon: 245, 60, 60;
+  --ctp-flamingo: 245, 60, 60;
+  --ctp-rosewater: 245, 60, 60;
+
+  --ctp-blue: 53, 162, 211;
+  --ctp-sky: 53, 162, 211;
+  --ctp-sapphire: 53, 162, 211;
+
+  --background-primary: rgb(238, 238, 237);
+  --background-primary-alt: rgb(248, 248, 247);
+  --background-secondary: rgb(248, 248, 247);
+  --background-secondary-alt: rgb(226, 226, 225);
+  --background-modifier-border: rgb(220, 220, 219);
+  --background-modifier-border-hover: rgb(210, 210, 209);
+  --background-modifier-hover: rgba(40, 40, 39, 0.05);
+  --background-modifier-form-field: rgba(226, 226, 225, 0.3);
+  --background-modifier-cover: rgba(248, 248, 247, 0.4);
+
+  --color-base-00: rgb(226, 226, 225);
+  --color-base-10: rgb(248, 248, 247);
+  --color-base-20: rgb(238, 238, 237);
+  --color-base-25: rgb(220, 220, 219);
+  --color-base-30: rgb(210, 210, 209);
+  --color-base-35: rgb(196, 196, 195);
+  --color-base-40: rgb(190, 190, 188);
+  --color-base-50: rgb(170, 170, 168);
+  --color-base-60: rgb(150, 150, 148);
+  --color-base-70: rgb(120, 120, 119);
+  --color-base-100: rgb(40, 40, 39);
+
+  --text-normal: rgb(40, 40, 39);
+  --text-muted: rgb(150, 150, 148);
+  --text-faint: rgb(120, 120, 119);
+  --text-on-accent: rgb(238, 238, 237);
+
+  /* Heading — H1-H3 soft red, H4-H6 normal */
+  --h1-color: rgb(220, 70, 70);
+  --h2-color: rgb(210, 110, 110);
+  --h3-color: rgb(200, 150, 150);
+
+  --link-color: rgb(53, 162, 211);
+  --link-decoration-color: rgba(53, 162, 211, 0.4);
+  --link-decoration-hover-color: rgb(53, 162, 211);
+  --link-unresolved-color: rgba(53, 162, 211, 0.7);
+  --link-external-color: rgb(53, 162, 211);
+  --link-external-color-hover: rgb(40, 130, 180);
+
+  --font-text-override: "Inter", "Plus Jakarta Sans", sans-serif;
+  --font-text-theme: "Inter", "Plus Jakarta Sans", sans-serif;
+  --font-interface: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-monospace: "Source Code Pro", monospace;
+}
+
+/* Light — internal links */
+.theme-light .cm-hmd-internal-link { color: rgb(53, 162, 211); }
+.theme-light .markdown-rendered .internal-link { color: rgb(53, 162, 211); }
+.theme-light .cm-url { color: rgb(53, 162, 211); }
+.theme-light .external-link { color: rgb(53, 162, 211); }
+
+.theme-light .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: rgb(245, 60, 60);
+}
+
+/* Light — folder & file nav items */
+.theme-light .nav-folder-title-content,
+.theme-light .nav-file-title-content {
+  color: rgb(25, 25, 25) !important;
+}
+.theme-light .nav-folder-title.is-active .nav-folder-title-content,
+.theme-light .nav-file-title.is-active .nav-file-title-content,
+.theme-light .nav-folder-title:hover .nav-folder-title-content,
+.theme-light .nav-file-title:hover .nav-file-title-content {
+  color: rgb(245, 60, 60) !important;
+}
+
+.theme-light ::-webkit-scrollbar-thumb {
+  background: rgba(40, 40, 39, 0.15);
+}
+.theme-light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(40, 40, 39, 0.25);
+}
+
+/*===============================================================
+  HEADING GRADIENTS — LIGHT THEME
+===============================================================*/
+
+.theme-light .cm-header-1,
+.theme-light .markdown-rendered h1 {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, rgb(220, 70, 70), rgb(230, 120, 100)) !important;
+}
+.theme-light .cm-header-2,
+.theme-light .markdown-rendered h2 {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, rgb(210, 110, 110), rgb(220, 150, 135)) !important;
+}
+.theme-light .cm-header-3,
+.theme-light .markdown-rendered h3 {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, rgb(200, 150, 150), rgb(210, 175, 170)) !important;
+}
+
+/*===============================================================
+  TEXT FORMATTING — LIGHT THEME
+===============================================================*/
+
+.theme-light .cm-strong,
+.theme-light strong {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: rgb(220, 50, 50);
+  background-image: linear-gradient(62deg, #DC3232 0%, #E85D3A 100%) !important;
+}
+
+.theme-light .cm-em,
+.theme-light em {
+  color: rgb(0, 150, 136) !important;
+}
+
+.theme-light .cm-highlight,
+.theme-light mark,
+.theme-light .cm-formatting-highlight {
+  background-color: rgba(245, 60, 60, 0.15) !important;
+}
+
+.theme-light .cm-strikethrough,
+.theme-light del {
+  color: rgb(160, 160, 158) !important;
+}
+
+.theme-light .cm-inline-code,
+.theme-light code:not(.cm-comment) {
+  color: rgb(180, 120, 60) !important;
+  background-color: rgba(40, 40, 39, 0.05) !important;
+}
+
+.theme-light .cm-hashtag,
+.theme-light .cm-hashtag-begin,
+.theme-light .cm-hashtag-end,
+.theme-light .tag {
+  background-color: rgba(53, 162, 211, 0.12) !important;
+  color: rgb(40, 120, 170) !important;
+}

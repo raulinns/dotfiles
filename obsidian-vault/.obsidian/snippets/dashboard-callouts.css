@@ -1,0 +1,107 @@
+/*===============================================================
+  dashboard-callouts.css
+  Callout-based card layout untuk Dashboard.md
+  Dipicu oleh cssclasses: dashboard-callouts di frontmatter
+
+  === CARA UBAH LAYOUT ===
+
+  SEMUA CALLOUT FULL-WIDTH (default):
+  • Setiap callout (Projects, Areas, Semester 5) = 100% lebar
+  • Diatur oleh `.dashboard-callouts .callout { width: 100%; }`
+  • Cari komentar "← FULL-WIDTH: ubah ini untuk 2-column"
+
+  DUA KOLOM (50% + 50%):
+  • Ganti `width: 100%` → `width: calc(50% - 15px)`
+  • Uncomment block `/* FOR 2-COLUMN LAYOUT ... */`
+===============================================================*/
+
+/* --- OUTER CONTAINER: natural block flow --- */
+.dashboard-callouts .markdown-preview-section,
+.dashboard-callouts .markdown-source-view .cm-content {
+    display: block !important;
+    max-width: 1200px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* --- DASHBOARD TITLE --- */
+.dashboard-callouts .markdown-preview-section > h1,
+.dashboard-callouts .markdown-source-view .cm-content > h1 {
+    color: var(--text-normal);
+}
+
+/* --- CALLOUT: CARD STYLING --- */
+.dashboard-callouts .callout {
+    width: 100%;            /* ← FULL-WIDTH: ubah ke calc(50% - 15px) untuk 2 kolom */
+    margin-bottom: 30px;     /* ← JARAK ANTAR CARD: sesuaikan nilai ini */
+    border-radius: 12px !important;
+    border: 1px solid var(--background-modifier-border);
+    border-top: 6px solid rgb(245, 60, 60);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    background-color: var(--background-secondary) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.dashboard-callouts .callout:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* --- CALLOUT TITLE --- */
+.dashboard-callouts .callout .callout-title {
+    font-size: 1.3em;
+    font-weight: 700;
+    padding: 12px 20px 0;
+}
+
+.dashboard-callouts .callout .callout-content {
+    padding: 10px 20px 20px;
+}
+
+/* --- EMBEDDED BASES INSIDE CALLOUTS --- */
+.dashboard-callouts .callout .bases-embed,
+.dashboard-callouts .callout .base-view {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* --- VIEW ALL LINK --- */
+.dashboard-callouts .callout-content > p:last-child {
+    margin-top: 10px;
+    font-size: 0.9em;
+}
+.dashboard-callouts .callout-content > p:last-child a {
+    color: rgb(53, 162, 211);
+    text-decoration: none;
+}
+.dashboard-callouts .callout-content > p:last-child a:hover {
+    text-decoration: underline;
+}
+
+/* =============================================================
+   2-COLUMN LAYOUT — UNCOMMENT UNTUK MENGAKTIFKAN
+   =============================================================
+   Cara pakai:
+   1. Ganti `width: 100%` di .dashboard-callouts .callout di atas
+      menjadi `width: calc(50% - 15px)`
+   2. Uncomment block di bawah ini
+   3. (Opsional) Di frontmatter Dashboard.md, tambahkan class
+      "layout-2col" jika ingin toggle via CSS:
+
+      cssclasses:
+        - dashboard
+        - dashboard-callouts
+        - layout-2col
+   =============================================================
+
+.dashboard-callouts.layout-2col .callout {
+    display: inline-block;
+    vertical-align: top;
+    margin-right: 30px;
+}
+.dashboard-callouts.layout-2col .callout:nth-child(even) {
+    margin-right: 0;
+}
+*/

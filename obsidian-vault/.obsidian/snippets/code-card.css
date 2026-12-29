@@ -1,0 +1,147 @@
+/* --- CODE BLOCK CARD STYLE --- */
+
+/* 1. Container Utama (Reading View) */
+.markdown-preview-view pre {
+    /* Mengambil nilai warna dari gambar Anda */
+    background-color: #1d1e22 !important; 
+    border-radius: 8px !important;
+    
+    /* Shadow sesuai gambar: 0px 4px 30px rgba(0,0,0,0.5) */
+    box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.5) !important;
+    
+    /* Layout */
+    position: relative;
+    padding-top: 40px !important; /* Memberi ruang untuk header bar */
+    padding-bottom: 10px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    border: 0px solid rgba(255, 255, 255, 0.05); /* Border tipis halus */
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+    overflow: clipvisible; /* Agar konten tidak keluar dari radius */
+}
+
+/* 2. Header Bar (Bagian atas yang gelap) */
+.markdown-preview-view pre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 30px; /* Tinggi header bar */
+    background-color: rgba(255, 255, 255, 0.03); /* Sedikit lebih terang dari bg */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: block;
+    z-index: 1;
+}
+
+/* 3. Menampilkan Label Bahasa (Simulasi tulisan "css") */
+/* Obsidian tidak secara native menampilkan nama bahasa sebagai teks di CSS,
+   jadi kita gunakan trik mengambil atribut class untuk menampilkannya */
+/* --- 3. MENAMPILKAN LABEL BAHASA (SMART LABELS) --- */
+
+/* LEVEL 1: FALLBACK (Jaga-jaga jika bahasa tidak dikenal) */
+/* Jika bahasa tidak ada di daftar bawah, tampilkan nama aslinya (misal: "LANGUAGE-XYZ") */
+.markdown-preview-view pre[class*="language-"]::after {
+    content: attr(class); /* Ambil nama asli, misal: language-python */
+    position: absolute;
+    top: 7px;
+    left: 20px;
+    z-index: 2;
+    
+    font-family: var(--font-monospace);
+    font-size: 0.75em; /* Sedikit lebih kecil agar muat */
+    font-weight: 800;
+    color: #8b949e; 
+    text-transform: uppercase; /* Paksa huruf besar */
+    letter-spacing: 0.05em;
+    pointer-events: none;
+}
+
+/* LEVEL 2: DICTIONARY (Daftar Bahasa Bersih) */
+/* Kita menimpa (override) konten di atas dengan nama yang cantik */
+
+/* --- Web Development --- */
+.markdown-preview-view pre.language-html::after { content: "HTML"; }
+.markdown-preview-view pre.language-css::after { content: "CSS"; }
+.markdown-preview-view pre.language-js::after, 
+.markdown-preview-view pre.language-javascript::after { content: "JAVASCRIPT"; }
+.markdown-preview-view pre.language-ts::after, 
+.markdown-preview-view pre.language-typescript::after { content: "TYPESCRIPT"; }
+.markdown-preview-view pre.language-jsx::after { content: "REACT JSX"; }
+.markdown-preview-view pre.language-tsx::after { content: "REACT TSX"; }
+.markdown-preview-view pre.language-json::after { content: "JSON"; }
+.markdown-preview-view pre.language-yaml::after { content: "YAML"; }
+.markdown-preview-view pre.language-xml::after { content: "XML"; }
+
+/* --- Core Programming (Kuliah IF ITB) --- */
+.markdown-preview-view pre.language-c::after { content: "C"; }
+.markdown-preview-view pre.language-cpp::after,
+.markdown-preview-view pre.language-c\+\+::after { content: "C++"; } /* Escape character + */
+.markdown-preview-view pre.language-cs::after,
+.markdown-preview-view pre.language-csharp::after { content: "C#"; }
+.markdown-preview-view pre.language-java::after { content: "JAVA"; }
+.markdown-preview-view pre.language-py::after,
+.markdown-preview-view pre.language-python::after { content: "PYTHON"; }
+.markdown-preview-view pre.language-go::after,
+.markdown-preview-view pre.language-golang::after { content: "GO"; }
+.markdown-preview-view pre.language-rust::after { content: "RUST"; }
+.markdown-preview-view pre.language-haskell::after { content: "HASKELL"; }
+
+/* --- Data & Shell --- */
+.markdown-preview-view pre.language-sql::after { content: "SQL"; }
+.markdown-preview-view pre.language-bash::after { content: "BASH"; }
+.markdown-preview-view pre.language-sh::after, 
+.markdown-preview-view pre.language-shell::after { content: "SHELL"; }
+.markdown-preview-view pre.language-powershell::after { content: "POWERSHELL"; }
+.markdown-preview-view pre.language-docker::after, 
+.markdown-preview-view pre.language-dockerfile::after { content: "DOCKER"; }
+
+/* --- Lainnya --- */
+.markdown-preview-view pre.language-md::after,
+.markdown-preview-view pre.language-markdown::after { content: "MARKDOWN"; }
+.markdown-preview-view pre.language-latex::after,
+.markdown-preview-view pre.language-tex::after { content: "LATEX"; }
+.markdown-preview-view pre.language-text::after,
+.markdown-preview-view pre.language-txt::after { content: "PLAINTEXT"; }
+.markdown-preview-view pre.language-lua::after { content: "LUA"; }
+.markdown-preview-view pre.language-r::after { content: "R STATS"; }
+.markdown-preview-view pre.language-matlab::after { content: "MATLAB"; }
+.markdown-preview-view pre.language-notes::after { content: "NOTES"; }
+
+/* 4. Tombol Copy (Posisikan ulang ke Header Bar) */
+.markdown-preview-view pre button.copy-code-button {
+    top: 8px !important;
+    right: 10px !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: #5c6370 !important;
+    opacity: 0.7;
+    z-index: 5;
+}
+
+.markdown-preview-view pre button.copy-code-button:hover {
+    color: #ffffff !important;
+    background-color: transparent !important;
+    opacity: 1;
+}
+
+/* 5. Styling Code Content di dalam */
+.markdown-preview-view pre code {
+    color: #abb2bf !important; /* Warna text code standar */
+    background-color: transparent !important; /* Hapus bg default code */
+    font-family: 'JetBrains Mono', 'Fira Code', monospace !important; /* Font coding */
+    margin-top: 20px;
+    font-size: 0.9em;
+    line-height: 1.6;
+}
+
+/* --- SUPPORT UNTUK LIVE PREVIEW (EDITING MODE) --- */
+/* Live preview memiliki struktur berbeda, ini style "best effort" */
+.cm-s-obsidian .cm-embed-block.cm-code-block {
+    background-color: #1d1e22 !important;
+    border-radius: 8px;
+    box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.5);
+    padding: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}

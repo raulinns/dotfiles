@@ -1,0 +1,50 @@
+/*===============================================================*/
+ 
+/* Rosaline Hidden Tab Title Snippet for AnuPpuccin */
+ 
+/*
+alterations per this post: 
+https://www.reddit.com/r/ObsidianMD/comments/1s96asw/finished_making_my_vault_cute/
+*/
+
+/* Tab Title Bar must be ENABLED in vault Settings > Appearance */
+
+/*===============================================================*/
+
+.view-header {
+border-bottom: 0 !important;
+}
+
+.view-header-title-container {
+opacity: 0 !important;
+}
+
+.view-header-nav-buttons {
+opacity: 0 !important;
+transition: opacity 0.3s !important;
+}
+
+.view-header-nav-buttons:hover {
+opacity: 0.8 !important;
+transition: opacity 0.3s !important;
+}
+
+.view-actions {
+opacity: 0 !important;
+transition: opacity 0.3s !important;
+}
+
+.view-actions:hover {
+opacity: 0.8 !important;
+transition: opacity 0.3s !important;
+}
+
+
+.markdown-reading-view {
+margin-top: -30px !important;
+}
+
+.markdown-source-view {
+margin-top: -30px !important;
+}
+
