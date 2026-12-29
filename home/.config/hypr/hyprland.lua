@@ -19,3 +19,5 @@ require("hyprland.keybinds")
 
 -- Machine-specific overrides (optional, not tracked)
 local ok, _ = pcall(require, "user")
+
+hl.bind("CTRL + SHIFT + 2", hl.dsp.global("com.t3tools.T3Code:capture-window"))
