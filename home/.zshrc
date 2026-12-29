@@ -139,3 +139,16 @@ fi
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
 fi
+
+# pnpm
+export PNPM_HOME="$HOME/.local/share/pnpm"
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+# Shell for coding agents: no aliases, so g(), t() and $(ls ...) work. The glob option is in ~/.zshenv.
+if [[ -n ${CLAUDECODE:-}${AGENT_SHELL:-} ]]; then
+  unalias -a
+fi
