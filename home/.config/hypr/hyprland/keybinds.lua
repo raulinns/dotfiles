@@ -70,6 +70,9 @@ bind("mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 bind("N", exec("hyprctl dispatch movecurrentworkspacetomonitor 0"))
 bind("SHIFT + N", exec("hyprctl dispatch movecurrentworkspacetomonitor 1"))
 
+-- Duplicate / extend the external display
+bind("SHIFT + D", exec(scripts .. "/mirror-toggle.sh"))
+
 -- Scratchpad
 bind("M + P", hl.dsp.workspace.toggle_special("magic"))
 bind("SHIFT + M + P", hl.dsp.window.move({ workspace = "special:magic" }))

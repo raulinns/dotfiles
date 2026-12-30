@@ -53,6 +53,7 @@ Clicking the Wi-Fi, Bluetooth or volume icon in the bar opens the same small pan
 | `←↑↓→` or `hjkl` | Focus (`Shift` move, `Alt` resize) |
 | `1…0` | Workspace (`Shift` send window) |
 | `N` / `Shift+N` | Move workspace to monitor 0 / 1 |
+| `Shift+D` | Duplicate / extend the external display |
 | `Print` / `Shift+S` | Screenshot (area); `Super+Print` full screen |
 | `Shift+C` | Colour picker |
 | `Shift+R` | Reload Hyprland, Waybar and swaync |
